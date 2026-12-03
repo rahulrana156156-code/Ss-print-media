@@ -1,0 +1,345 @@
+/* ==========================================================================
+   SS PRINT MEDIA - MOBILE, TABLET & 3D CURSOR ENHANCEMENTS
+   ========================================================================== */
+
+html, body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Touch-friendly carousel scrolling across all viewports */
+.swan-adaptive-carousel-track,
+.swan-carousel-track,
+ul[class*="track"] {
+  -webkit-overflow-scrolling: touch !important;
+  scroll-behavior: smooth !important;
+}
+
+/* Responsive tables inside info/product pages */
+#ss-product-detail-root table,
+.swan-bounded-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================================
+   TABLET BREAKPOINT (<= 1180px & 768px - 1024px)
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .main-desktop-nav .main-nav-list {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding: 0 8px !important;
+  }
+  .main-desktop-nav .main-nav-list::-webkit-scrollbar {
+    display: none;
+  }
+  .DesktopNavigationItem_desktop-nav-item__fMWfR {
+    flex-shrink: 0 !important;
+  }
+  .DesktopNavigationItem_desktop-nav-item-inner__k4keK > a {
+    padding: 10px 8px !important;
+    white-space: nowrap !important;
+  }
+  .DesktopNavigationItem_desktop-nav-container__WMPzZ > .swan-bounded-content:first-child {
+    padding: 24px 20px !important;
+    gap: 14px !important;
+    flex-wrap: wrap !important;
+  }
+  .DesktopNavigationItem_desktop-nav-container__WMPzZ ul.swan-list {
+    max-width: 30% !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media (hover: none) and (max-width: 1024px) {
+  /* Prevent sticky hover dropdowns on touchscreens; let tap navigate cleanly */
+  .DesktopNavigationItem_desktop-nav-item__fMWfR:hover .DesktopNavigationItem_desktop-nav-container__WMPzZ {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .swan-bounded-content {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  #ss-product-detail-root {
+    padding: 12px 16px 36px !important;
+  }
+  #ss-product-detail-root h1 {
+    font-size: 24px !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE BREAKPOINT (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* Hide multi-item desktop category bar on phones; Hamburger menu drawer handles navigation */
+  nav.main-desktop-nav,
+  nav[aria-label="Main navigation"] {
+    display: none !important;
+  }
+
+  /* Fix wrapped header row alignment on phones */
+  header .swan-display-flex.swan-flex-box-flex-wrap-wrap {
+    padding-top: 2px !important;
+  }
+  header a.logo_secondary-logo-link__hYR1s {
+    position: absolute !important;
+    top: 22px !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 5 !important;
+  }
+  header a.logo_secondary-logo-link__hYR1s img {
+    height: 36px !important;
+    max-width: 115px !important;
+  }
+  #mount-search-bar {
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+    order: 10 !important;
+  }
+
+  /* Ensure category sidebars & grids stack cleanly on mobile */
+  .swan-row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .swan-col-3,
+  .swan-col-8,
+  .swan-col-9,
+  .swan-col-push-1 {
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  /* Hero & Offers banner scaling on mobile */
+  #ss-offers-container > div:first-child,
+  .swan-bounded-content > div[style*="linear-gradient"] {
+    padding: 22px 18px !important;
+  }
+  #ss-offers-container h1,
+  .swan-bounded-content h1 {
+    font-size: 23px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Product detail page mobile adjustments */
+  #ss-product-detail-root > div:first-child {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+    margin-bottom: 24px !important;
+  }
+  #ss-product-detail-root > div:first-child > div:first-child {
+    padding: 14px !important;
+  }
+  #ss-product-detail-root > div:first-child > div:first-child > div:first-child {
+    height: 250px !important;
+  }
+  #ss-product-detail-root > div:first-child > div:nth-child(2) {
+    padding: 18px !important;
+  }
+  #ss-product-detail-root div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Floating Call / WhatsApp widget on small screens */
+  #ss-contact-widget {
+    bottom: 14px !important;
+    right: 14px !important;
+  }
+  #ss-contact-fab {
+    padding: 11px 16px !important;
+    font-size: 13px !important;
+  }
+  #ss-contact-popup {
+    width: min(310px, calc(100vw - 28px)) !important;
+    bottom: 56px !important;
+  }
+
+  /* Footer responsive spacing */
+  footer .swan-bounded-content {
+    padding-top: 28px !important;
+    padding-bottom: 72px !important;
+  }
+  footer .swan-col-8 {
+    margin-top: 18px !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE SLIDE-OUT DRAWER
+   ========================================================================== */
+#ss-mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  z-index: 9999998;
+  display: none;
+  backdrop-filter: blur(2px);
+}
+#ss-mobile-drawer-backdrop.ss-open {
+  display: block;
+}
+#ss-mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(330px, 86vw);
+  background: #ffffff;
+  z-index: 9999999;
+  transform: translateX(-100%);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.22);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#ss-mobile-drawer-backdrop.ss-open #ss-mobile-drawer {
+  transform: translateX(0);
+}
+.ss-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+}
+.ss-drawer-head img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+.ss-drawer-close {
+  background: #e5e7eb;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  color: #111827;
+}
+.ss-drawer-links {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ss-drawer-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+}
+.ss-drawer-links a:hover,
+.ss-drawer-links a:active {
+  background: #fef2f2;
+  border-color: #fecdd3;
+  color: #b80c34;
+}
+.ss-drawer-foot {
+  padding: 12px 14px;
+  border-top: 1px solid #e5e7eb;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   3D GLASS BUBBLE + DOT MOUSE CURSOR FOLLOWER (DESKTOP FINE POINTER)
+   ========================================================================== */
+#ss-cursor-bubble,
+#ss-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease, width 0.22s ease, height 0.22s ease, border-color 0.22s ease;
+}
+
+#ss-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ff4d79 38%, #b80c34 100%);
+  box-shadow: 0 0 8px rgba(184, 12, 52, 0.72), 0 0 2px rgba(0, 174, 239, 0.45);
+}
+
+#ss-cursor-bubble {
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  background: radial-gradient(circle at 28% 28%,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.3) 26%,
+    rgba(0, 174, 239, 0.18) 62%,
+    rgba(236, 0, 140, 0.16) 84%,
+    rgba(184, 12, 52, 0.22) 100%);
+  border: 1.5px solid rgba(184, 12, 52, 0.44);
+  box-shadow:
+    inset 3px 3px 7px rgba(255, 255, 255, 0.9),
+    inset -3px -4px 8px rgba(15, 23, 42, 0.16),
+    0 5px 14px rgba(184, 12, 52, 0.2),
+    0 2px 6px rgba(0, 174, 239, 0.14);
+  backdrop-filter: blur(1.2px);
+}
+
+#ss-cursor-bubble.ss-hover {
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-color: rgba(0, 174, 239, 0.65);
+  box-shadow:
+    inset 4px 4px 10px rgba(255, 255, 255, 0.92),
+    inset -4px -5px 10px rgba(184, 12, 52, 0.18),
+    0 7px 18px rgba(0, 174, 239, 0.28);
+}
+
+#ss-cursor-bubble.ss-down {
+  width: 19px;
+  height: 19px;
+  margin-left: -9.5px;
+  margin-top: -9.5px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  #ss-cursor-bubble,
+  #ss-cursor-dot {
+    display: none !important;
+  }
+}
